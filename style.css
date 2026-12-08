@@ -81,3 +81,35 @@ input:focus-visible { outline: 3px solid #c09830; outline-offset: 3px; }
   #replay-canvas { height: 260px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.sos-controls { margin-top: 16px; border-top: 1px solid #71918a; padding-top: 16px; }
+.sos-button { width: 100%; min-height: 48px; border: 1px solid #efd1ac; background: #f5dfc2; color: #493a2b; font-weight: 700; }
+.sos-button:disabled { cursor: default; opacity: .8; }
+.sos-disclaimer { margin-top: 8px; color: #e3eadd; font-size: 11px; line-height: 1.5; }
+#sos-panel { padding-top: 14px; }
+#sos-panel h4 { margin: 0 0 8px; font-size: 13px; }
+#sos-panel p, #sos-panel a { font-size: 12px; line-height: 1.65; }
+#sos-panel p { margin-bottom: 12px; color: #e3eadd; }
+.sos-clock { display: grid; gap: 5px; margin: 16px 0; }
+.sos-clock [role=timer] { font-size: 32px; font-variant-numeric: tabular-nums; }
+.sos-clock > span:last-child { font-size: 9px; letter-spacing: .1em; }
+.sos-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.sos-actions button { min-height: 44px; padding: 8px 10px; background: transparent; color: #f6f7ed; border: 1px solid #a2c1ae; }
+.knowledge-section { padding-top: 60px; padding-bottom: 20px; }
+.knowledge-section h2 { font-size: clamp(32px, 3.6vw, 48px); margin: 12px 0 18px; }
+.knowledge-intro { max-width: 90ch; color: #526c5f; line-height: 1.75; margin-bottom: 24px; }
+.knowledge-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.knowledge-cards article, .marine-stats article { padding: 24px; border: 1px solid var(--line); background: #eef1e6; }
+.knowledge-cards h3, .marine-stats h3 { font: 400 23px var(--serif); line-height: 1.2; margin-bottom: 12px; }
+.knowledge-cards p, .marine-stats p { color: #456354; font-size: 13px; line-height: 1.75; margin-bottom: 12px; }
+.knowledge-cards a, .marine-stats a { display: block; font-size: 12px; line-height: 1.65; margin-top: 10px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.marine-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.marine-stats article { background: #e2ebe0; }
+.marine-stats strong { display: block; font: 400 clamp(30px, 3vw, 44px) var(--serif); margin-bottom: 12px; }
+.wildlife-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .knowledge-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .knowledge-section { padding-top: 40px; }
+  .knowledge-cards, .marine-stats { grid-template-columns: 1fr; }
+  .knowledge-cards article, .marine-stats article { padding: 20px; }
+}
