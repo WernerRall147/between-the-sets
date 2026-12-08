@@ -2,6 +2,8 @@
 
 A browser-based ocean-awareness exercise for surfers. Choose a shark, seal, or fish encounter, practice a response in a moving ocean, and review the actual simulated paths. The original coastal field-guide interface now surrounds a procedural 3D scene, with no downloaded models, textures, or audio assets.
 
+**Live:** https://wernerrall147.github.io/between-the-sets/
+
 **Lifelike presentation is not scientific validation.** This is an educational illustration, not a prediction of animal behavior, an attack or survival calculator, or a substitute for local safety advice.
 
 ## Run locally
@@ -23,6 +25,8 @@ npm run preview
 ```
 
 Publish the entire generated `dist/` directory to any static host. Relative asset paths support hosting in a subdirectory, including a repository-based GitHub Pages site. No application server or API keys are needed. Google Fonts are optional; local font fallbacks work without that service.
+
+GitHub Pages deploys automatically: every push to `main` runs `.github/workflows/pages.yml`, which installs dependencies, runs the unit tests, builds, and publishes `dist/`. The repository's Pages source must be set to **GitHub Actions** (Settings → Pages), not a branch — serving the raw source from a branch will not work.
 
 ## On the water
 
