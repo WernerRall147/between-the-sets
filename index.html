@@ -9,8 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="replay.js" defer></script>
-  <script src="game.js" defer></script>
+  <script type="module" src="/game.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -34,15 +33,18 @@
       <div class="game-layout">
         <div class="game-main">
           <div class="canvas-wrap">
-            <canvas id="ocean" aria-label="Illustrated ocean encounter simulation">Your browser does not support the canvas simulation.</canvas>
-            <div class="canvas-top"><span class="live-pill"><i></i> SIMULATION</span><span class="canvas-hint">AN OCEAN AWARENESS EXERCISE</span></div>
-            <div class="canvas-bottom"><span>VIEW / <b id="view-label">THIRD PERSON</b></span><button id="view-toggle" class="view-button" type="button">◉ &nbsp; CHANGE VIEW</button></div>
+            <canvas id="ocean" tabindex="0" aria-label="Interactive ocean encounter. Drag to look around; use arrow keys to look, T to track the animal, and V to change view." aria-describedby="scene-help">Your browser does not support the canvas simulation.</canvas>
+            <div class="canvas-top"><span class="live-pill"><i></i> ILLUSTRATIVE SIMULATION</span><span id="render-quality" class="canvas-hint">LOADING OCEAN</span></div>
+            <div class="scene-readout" aria-hidden="true"><span id="animal-phase">Cruising</span><strong id="scene-distance">35.0 <small>m</small></strong><span>TO ANIMAL · MODEL DISTANCE</span></div>
+            <div id="scene-notice" class="scene-notice" role="status">Preparing the water…</div>
+            <div class="canvas-bottom"><span>VIEW / <b id="view-label">THIRD PERSON</b></span><div class="view-actions"><button id="track-btn" class="view-button" type="button">TRACK ANIMAL</button><button id="view-toggle" class="view-button" type="button">CHANGE VIEW</button></div></div>
           </div>
+          <div class="scene-toolbar"><p id="scene-help">Drag the water to look around. Track animal to recenter.</p><div><button id="motion-toggle" type="button" aria-pressed="false">Stable camera</button><button id="sound-toggle" type="button" aria-pressed="false">Ocean sound off</button></div></div>
           <div class="stats">
             <div><span>ANIMAL DISTANCE</span><strong id="distance">—</strong></div>
             <div><span>DISTANCE TO SHORE</span><strong id="shore-distance">—</strong></div>
             <div><span>TIME ELAPSED</span><strong id="elapsed">—</strong></div>
-            <div class="stat-status"><span>CONDITIONS</span><strong id="status-text" role="status">Ready when you are</strong></div>
+            <div class="stat-status"><span>SESSION</span><strong id="status-text" role="status">Ready when you are</strong></div>
           </div>
         </div>
         <aside class="control-panel">
@@ -50,6 +52,11 @@
           <p class="panel-intro">Choose an encounter and response, then start. Change your response at any time; pause to take a closer look.</p>
           <label class="control-label" for="scenario"><span>01</span> SELECT AN ENCOUNTER</label>
           <div class="select-wrap"><select id="scenario"><option value="shark">A shark approaches</option><option value="seal">A seal nearby</option><option value="fish">A fish in the water</option></select></div>
+          <div class="environment-controls">
+            <div><label class="control-label" for="conditions">WATER</label><div class="select-wrap"><select id="conditions"><option value="calm">Gentle swell</option><option value="swell">Rolling swell</option><option value="current">Cross-current</option></select></div></div>
+            <div><label class="control-label" for="quality">GRAPHICS</label><div class="select-wrap"><select id="quality"><option value="auto">Adaptive</option><option value="high">High detail</option><option value="low">Battery saver</option></select></div></div>
+          </div>
+          <p class="environment-note">Changing the animal or water resets this encounter.</p>
           <div class="control-label action-label"><span>02</span> CHOOSE YOUR RESPONSE</div>
           <div class="action-list" role="group" aria-label="Choose your response">
             <button type="button" class="action active" data-action="steady" aria-pressed="true"><span class="action-icon">↗</span><span><b>Move steadily to shore</b><small>Keep the animal in view</small></span><span class="action-check">↗</span></button>
@@ -58,16 +65,18 @@
           </div>
           <button type="button" id="start-btn" class="start-button">Start encounter</button>
           <button type="button" id="reset-btn" class="reset-button">Reset encounter</button>
-          <p class="controls-help">Keyboard: 1–3 response &nbsp;·&nbsp; V view &nbsp;·&nbsp; Space pause/resume</p>
+          <p class="controls-help">1–3 response · V view · ← → look · T track<br>Space pause/resume · Esc pause</p>
         </aside>
       </div>
       <div class="coach"><div class="coach-symbol">✳</div><div><span class="overline">A NOTE FROM THE WATER</span><p id="coach-text" role="status">Choose an encounter and press start. Watch the animal, then practice making a measured exit.</p></div><span class="coach-end">FIELD NOTE / 01</span></div>
       <section id="replay-panel" class="replay-panel" hidden aria-label="Encounter highlight reel">
-        <div class="replay-heading"><div><span class="overline">ENCOUNTER RECAP</span><h3>See it again.</h3><p>A five-second, abstract view of relative movement in this simulation. The path is illustrative, not tracked coordinates or a prediction of real animal behavior.</p></div><button id="replay-btn" type="button">Play again</button></div>
+        <div class="replay-heading"><div><span class="overline">ENCOUNTER RECAP</span><h3>See it again.</h3><p>Your recorded simulation paths, compressed into five seconds. These are model coordinates, not wildlife tracking or a prediction of real animal behavior.</p></div><button id="replay-btn" type="button">Play again</button></div>
         <canvas id="replay-canvas" aria-label="Overhead illustration showing relative movement of the animal and surfer">Your browser does not support the replay animation.</canvas>
+        <div class="replay-scrubber"><label for="replay-position">Review encounter</label><input id="replay-position" type="range" min="0" max="1000" value="0"><output id="replay-time" for="replay-position">0:00</output></div>
+        <p id="session-summary" class="session-summary"></p>
         <p id="replay-status" class="replay-status" role="status"></p>
       </section>
-      <p class="simulation-note"><strong>ABOUT THIS SIMULATION</strong> &nbsp; The distances, movement and timing are illustrative—not predictions of animal behavior, escape times, or survival. Wild animals are unpredictable. Follow local lifeguard advice. Illustrative time to shore: <strong id="eta">—</strong>. This is distance remaining ÷ an assumed speed: 0.75 m/s moving steadily, 1 m/s splashing, or 0 when still. It does not account for currents, fatigue, or the animal.</p>
+      <p class="simulation-note"><strong>ABOUT THIS SIMULATION</strong> &nbsp; More lifelike water is not more certain wildlife. The animal steering, currents, effort and timing are invented teaching parameters—not predictions of behavior, escape times, or survival. A response does not determine an animal’s intent. Wild animals are unpredictable; follow local lifeguard advice. Time to the model shore at your current ground speed: <strong id="eta">—</strong>. This estimate changes with acceleration and current, and is not a real-world safety estimate.</p>
     </section>
 
     <section id="field-guide" class="guide">
