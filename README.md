@@ -52,6 +52,16 @@ Keyboard shortcuts, when not editing or activating another control:
 
 The encounter stops at the model shore or at 3 m separation. The five-second replay shows both recorded paths in world coordinates, not an animation reconstructed from a distance counter. Scrub to inspect a moment, or pause and replay. Reduced-motion sessions initially show the complete path without autoplay. Long recordings are progressively downsampled to bound memory while retaining both endpoints.
 
+## SOS practice and safety references
+
+**Smartwatch SOS** opens an Apple Watch Ultra 3 practice scenario and starts a small elapsed-time counter. **End practice** freezes it; **Reset SOS timer** clears it. This is a local stopwatch only: it never calls, messages, requests location, connects to a watch, or contacts a responder. It runs independently of encounter pause/reset and accounts for time spent in a background tab.
+
+There is deliberately no simulated “help has answered” milestone or rescue ETA. Apple's satellite message-send guidance is not an emergency answering, dispatch or arrival estimate. Actual connectivity depends on the device, setup, country, carrier and surroundings; satellite SOS is text, not a voice call.
+
+The on-page device guide compares Apple Watch Ultra 3, Pixel Watch, Garmin inReach, registered 406 MHz personal locator beacons, and item/location-sharing tools, with manufacturer and public-authority references. Check the linked current regional requirements before use.
+
+The marine-life guide distinguishes cumulative sightings from annual confirmed bites, and both from individual exposure risk. It cites the ISAF 2025 worldwide summary, Shark Spotters' published cumulative observations and NOAA viewing guidance. These are dated reference figures, not a live feed, a personal risk calculation or parameters for the invented simulation. Other wildlife guidance explains species-specific hazards without inventing comparable sighting probabilities.
+
 ## What is simulated
 
 `simulation.js` is independent of the renderer. It uses metre/second coordinates, a seeded route, smooth acceleration, linear/quadratic drag, current drift, modest effort/fatigue, and angular-acceleration-limited animal steering. The animal cruises, circles, and passes along its own water-anchored route; **the response buttons do not control or predict its intent**.
@@ -75,7 +85,7 @@ npm run test:browser
 npm run build
 ```
 
-Node tests cover deterministic frame schedules, movement and terminal-state invariants, currents, fatigue, wave derivatives, bounded catch-up, and replay accuracy/memory. Playwright covers desktop/mobile controls, rendering, fallback, reduced motion and replay. Software-rendered browser tests are not a benchmark for physical phones; use Battery saver on constrained devices.
+Node tests cover deterministic frame schedules, movement and terminal-state invariants, currents, fatigue, wave derivatives, bounded catch-up, replay accuracy/memory, and SOS stopwatch start/stop/reset and page suspension. Playwright covers desktop/mobile controls, rendering, fallback, reduced motion, replay, SOS practice and responsive reference guides. Software-rendered browser tests are not a benchmark for physical phones; use Battery saver on constrained devices.
 
 ## Further reading
 
@@ -89,6 +99,7 @@ Node tests cover deterministic frame schedules, movement and terminal-state inva
 
 - `index.html`, `style.css` — responsive interface, controls, field guide.
 - `game.js` — lifecycle, input, fixed-step/render integration and accessible status.
+- `smartwatch-sos.js` — independent local SOS practice stopwatch; no emergency integration.
 - `simulation.js` — deterministic illustrative physics and shared wave model.
 - `ocean.js` — procedural WebGL2 water, animals, board and cameras.
 - `ocean-fallback.js` — lightweight Canvas 2D renderer for unavailable graphics.

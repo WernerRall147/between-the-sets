@@ -2,8 +2,10 @@ import { createSimulation, stepSimulation, createFixedStepper } from './simulati
 import { createReplay } from './replay.js';
 import { createFallbackOcean } from './ocean-fallback.js';
 import { createOceanAudio } from './ocean-audio.js';
+import { setupSmartwatchSOS } from './smartwatch-sos.js';
 
 const $ = id => document.getElementById(id);
+setupSmartwatchSOS();
 let canvas = $('ocean');
 const actions = [...document.querySelectorAll('[data-action]')];
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
